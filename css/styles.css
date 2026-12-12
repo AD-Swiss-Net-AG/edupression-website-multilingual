@@ -118,7 +118,7 @@
   }
   .reimbursement-badge .badge-new{font-size:1.18em;font-weight:700;letter-spacing:.01em;}
   .reimbursement-badge .badge-eligible{font-size:1.12em;font-weight:300;margin:.14em 0;}
-  .reimbursement-badge .badge-date{font-size:1em;font-weight:600;white-space:nowrap;}
+  .reimbursement-badge .badge-date{font-size:1em;font-weight:600;max-width:90%;white-space:normal;}
   .reimbursement-badge sup{font-size:.58em;top:-.55em;}
   .phone-img{position:relative;z-index:2;width:100%;}
 
