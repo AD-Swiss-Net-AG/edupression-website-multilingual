@@ -17,6 +17,17 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
     fr: 'fr/index.html',
     it: 'it/index.html'
   };
+  const sectionIdsByLanguage = {
+    it: {
+      start: 'inizio',
+      ausgangslage: 'situazione',
+      vorteile: 'vantaggi',
+      verschreibung: 'prescrizione'
+    }
+  };
+  const canonicalSectionIds = Object.fromEntries(
+    Object.entries(sectionIdsByLanguage.it).map(([canonicalId, localizedId]) => [localizedId, canonicalId])
+  );
 
   function setActiveLanguage(){
     const pathParts = window.location.pathname.split('/').filter(Boolean);
@@ -58,7 +69,8 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
   function syncLanguageLinks(sectionId){
     languageLinks.forEach(link=>{
       const url = new URL(languagePages[link.hreflang], siteRoot);
-      url.hash = sectionId;
+      const canonicalId = canonicalSectionIds[sectionId] || sectionId;
+      url.hash = sectionIdsByLanguage[link.hreflang]?.[canonicalId] || canonicalId;
       link.href = url.toString();
     });
   }
@@ -87,7 +99,12 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
 
   // Jump directly to the section named in the URL hash on load
   if(location.hash){
-    const target = document.getElementById(location.hash.slice(1));
+    const pathLanguage = ['fr', 'it'].find(language => window.location.pathname.split('/').includes(language));
+    const currentLanguage = pathLanguage || document.documentElement.lang.toLowerCase().split('-')[0] || 'de';
+    const requestedSectionId = location.hash.slice(1);
+    const canonicalId = canonicalSectionIds[requestedSectionId] || requestedSectionId;
+    const sectionId = sectionIdsByLanguage[currentLanguage]?.[canonicalId] || canonicalId;
+    const target = document.getElementById(sectionId);
     if(target){
       target.scrollIntoView({behavior:'auto', block:'start', inline:'start'});
     }
