@@ -99,6 +99,7 @@
     position:absolute;top:max(24px, env(safe-area-inset-top));right:clamp(20px,6vw,96px);
     z-index:5;text-align:right;
   }
+  .mobile-brandmark{display:none;}
   .brandmark .logo{font-weight:700;font-size:1.5rem;color:var(--ink);letter-spacing:-.01em;}
   .brandmark .logo sup{font-size:.55em;}
   .brandmark .tag{font-size:1.2rem;color:var(--accent);font-weight:500;margin-top:2px;}
@@ -388,9 +389,17 @@
     .footer-legal{position:static;margin-top:auto;padding-top:14px;padding-left:0;padding-right:0;}
     .footer-legal p{font-size:.54rem;}
     .cta-arrow{display:none;}
-    .brandmark{top:max(14px, env(safe-area-inset-top));right:auto;left:14px;text-align:left;}
-    .brandmark .logo{font-size:1.15rem;}
-    .brandmark .tag{font-size:.95rem;}
+    .brandmark{display:none;}
+    .mobile-brandmark{
+      display:block;position:fixed;top:max(14px, env(safe-area-inset-top));left:14px;
+      z-index:55;text-align:left;max-width:calc(100vw - 100px);
+    }
+    .mobile-brandmark .logo{font-weight:700;font-size:1.15rem;color:var(--ink);letter-spacing:-.01em;}
+    .mobile-brandmark .logo sup{font-size:.55em;}
+    .mobile-brandmark .tag{
+      font-size:clamp(.54rem,3.2vw,.95rem);color:var(--accent);font-weight:500;
+      margin-top:2px;white-space:nowrap;
+    }
   }
 
   button:focus-visible, a:focus-visible{outline:2px solid var(--mint);outline-offset:3px;}
