@@ -7,14 +7,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/styles.css">
+<base href="../">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
 <nav class="language-switcher" aria-label="Sprachauswahl">
-  <a href="../index.html#start" lang="de" hreflang="de" aria-current="page">DE</a>
-  <a href="../fr/index.html#start" lang="fr" hreflang="fr">FR</a>
-  <a href="../it/index.html#start" lang="it" hreflang="it">IT</a>
+  <button class="language-toggle" type="button" aria-expanded="false" aria-controls="language-options">
+    <span class="current-language">DE</span><span class="language-chevron" aria-hidden="true">⌄</span>
+  </button>
+  <div class="language-options" id="language-options">
+    <a href="index.html#start" lang="de" hreflang="de">DE</a>
+    <a href="fr/index.html#start" lang="fr" hreflang="fr">FR</a>
+    <a href="it/index.html#start" lang="it" hreflang="it">IT</a>
+  </div>
 </nav>
 
 <nav class="dots" id="navdots" aria-label="Abschnittsnavigation">
@@ -193,7 +199,7 @@
 
 </div>
 
-<script src="../js/site.js" defer></script>
+<script src="js/site.js" defer></script>
 
 </body>
 </html>

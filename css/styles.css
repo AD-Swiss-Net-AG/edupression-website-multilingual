@@ -69,6 +69,8 @@
     background:rgba(255,255,255,.92);box-shadow:0 5px 18px rgba(17,64,125,.1);
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   }
+  .language-toggle{display:none;}
+  .language-options{display:contents;}
   .language-switcher a{
     display:grid;place-items:center;min-width:34px;height:30px;padding:0 7px;
     border-radius:999px;color:var(--ink);font-size:.72rem;font-weight:600;
@@ -280,9 +282,27 @@
       padding-top:max(68px, calc(env(safe-area-inset-top) + 58px));padding-bottom:34px;
     }
     .language-switcher{
-      top:max(10px, env(safe-area-inset-top));left:12px;padding:2px;gap:1px;
+      top:max(10px, env(safe-area-inset-top));left:auto;right:12px;display:block;padding:0;
+      border:0;background:transparent;box-shadow:none;backdrop-filter:none;
+      -webkit-backdrop-filter:none;
     }
-    .language-switcher a{min-width:44px;height:44px;padding:0 8px;font-size:.78rem;}
+    .language-toggle{
+      display:flex;align-items:center;justify-content:center;gap:7px;
+      min-width:68px;height:44px;padding:0 13px;border:1px solid var(--line);
+      border-radius:999px;background:rgba(255,255,255,.96);color:var(--ink);
+      box-shadow:0 4px 14px rgba(17,64,125,.12);font:inherit;font-size:.78rem;
+      font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation;
+    }
+    .language-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    .language-chevron{font-size:1rem;line-height:.7;transform:translateY(-1px);transition:transform .2s;}
+    .language-switcher.open .language-chevron{transform:rotate(180deg) translateY(1px);}
+    .language-options{
+      position:absolute;top:50px;left:auto;right:0;display:none;flex-direction:column;gap:2px;
+      padding:4px;border:1px solid var(--line);border-radius:18px;
+      background:rgba(255,255,255,.98);box-shadow:0 8px 22px rgba(17,64,125,.16);
+    }
+    .language-switcher.open .language-options{display:flex;}
+    .language-switcher a{min-width:52px;height:44px;padding:0 8px;font-size:.78rem;}
     #start{padding:0;}
     .inner, .steps-right{grid-template-columns:1fr !important;}
     #verschreibung .inner{padding-top:0;grid-template-rows:none;}
@@ -368,7 +388,7 @@
     .footer-legal{position:static;margin-top:auto;padding-top:14px;padding-left:0;padding-right:0;}
     .footer-legal p{font-size:.54rem;}
     .cta-arrow{display:none;}
-    .brandmark{top:max(14px, env(safe-area-inset-top));right:14px;}
+    .brandmark{top:max(14px, env(safe-area-inset-top));right:auto;left:14px;text-align:left;}
     .brandmark .logo{font-size:1.15rem;}
     .brandmark .tag{font-size:.95rem;}
   }

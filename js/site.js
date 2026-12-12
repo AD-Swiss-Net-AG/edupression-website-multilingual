@@ -6,13 +6,25 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
   const buttons = document.querySelectorAll('nav.dots button, .cta-btn');
   const sections = document.querySelectorAll('section');
   const scroller = document.getElementById('scroller');
+  const languageSwitcher = document.querySelector('.language-switcher');
+  const languageToggle = document.querySelector('.language-toggle');
+  const currentLanguageLabel = document.querySelector('.current-language');
   const languageLinks = document.querySelectorAll('.language-switcher a');
+  const siteScript = document.currentScript || document.querySelector('script[src$="js/site.js"]');
+  const siteRoot = new URL('../', siteScript.src);
+  const languagePages = {
+    de: 'index.html',
+    fr: 'fr/index.html',
+    it: 'it/index.html'
+  };
 
   function setActiveLanguage(){
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const pathLanguage = ['fr', 'it'].find(language => pathParts.includes(language));
     const documentLanguage = document.documentElement.lang.toLowerCase().split('-')[0];
     const activeLanguage = pathLanguage || documentLanguage || 'de';
+
+    currentLanguageLabel.textContent = activeLanguage.toUpperCase();
 
     languageLinks.forEach(link=>{
       if(link.hreflang === activeLanguage){
@@ -23,9 +35,29 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
     });
   }
 
+  languageToggle.addEventListener('click', ()=>{
+    const isOpen = languageSwitcher.classList.toggle('open');
+    languageToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', event=>{
+    if(!languageSwitcher.contains(event.target)){
+      languageSwitcher.classList.remove('open');
+      languageToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', event=>{
+    if(event.key === 'Escape'){
+      languageSwitcher.classList.remove('open');
+      languageToggle.setAttribute('aria-expanded', 'false');
+      languageToggle.focus();
+    }
+  });
+
   function syncLanguageLinks(sectionId){
     languageLinks.forEach(link=>{
-      const url = new URL(link.getAttribute('href'), window.location.href);
+      const url = new URL(languagePages[link.hreflang], siteRoot);
       url.hash = sectionId;
       link.href = url.toString();
     });
