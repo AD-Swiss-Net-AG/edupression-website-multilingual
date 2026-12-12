@@ -184,9 +184,9 @@
   .qr-row img{width:52px;height:52px;flex:none;}
   .qr-label{font-size:.78rem;font-weight:600;color:var(--ink);line-height:1.3;}
 
-  .benefit-links{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:5px;}
+  .benefit-links{display:grid;grid-template-columns:1fr;justify-items:start;gap:5px;margin-top:5px;width:100%;}
   .benefit-links a{
-    color:var(--ink);font-size:.86rem;font-weight:600;text-decoration:none;
+    display:block;width:fit-content;color:var(--ink);font-size:.86rem;font-weight:600;text-decoration:none;
     border-bottom:1.5px solid var(--ink);white-space:nowrap;
   }
   .benefit-links a:hover{color:var(--accent);border-color:var(--accent);}
@@ -296,7 +296,7 @@
     .badge-inline{width:min(120px,30vw) !important;}
 
     /* Benefits: 2 columns instead of a long single stack */
-    #vorteile .inner{gap:12px;}
+    #vorteile .inner{gap:12px;flex:0 0 auto;}
     #vorteile h2{font-size:clamp(1.15rem,5.5vw,1.4rem);}
     .benefit-grid{display:flex;flex-direction:column;row-gap:14px;}
     .benefit{width:100%;margin-bottom:0;min-width:0;}
@@ -304,9 +304,9 @@
     .benefit img.chk{width:28px;margin-top:0;}
     .benefit .h{font-size:.78rem;line-height:1.4;margin-bottom:1px;}
     .benefit .d{font-size:.78rem;line-height:1.4;max-width:none;}
-    .benefit-links{gap:4px;margin-top:3px;}
-    .benefit-links a{font-size:.72rem;}
-    .crisis-footer{padding:10px 0 0;}
+    .benefit-links{display:grid;grid-template-columns:1fr;justify-items:start;gap:7px;margin-top:4px;width:100%;}
+    .benefit-links a{display:block;width:fit-content;font-size:.72rem;line-height:1.35;}
+    .crisis-footer{flex:0 0 auto;margin:12px 0 0;padding:10px 0 0;}
     .crisis-footer .crisis-note{font-size:.65rem;margin:0;}
     .qr-row{justify-content:flex-start;margin-top:14px;}
     .qr-row img{width:40px;height:40px;}
