@@ -74,7 +74,9 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
       if(entry.isIntersecting){
         buttons.forEach(b=>b.classList.toggle('active', b.dataset.target === entry.target.id));
         if(history.replaceState){
-          history.replaceState(null, '', '#' + entry.target.id);
+          const sectionUrl = new URL(window.location.href);
+          sectionUrl.hash = entry.target.id;
+          history.replaceState(null, '', sectionUrl.href);
         }
         syncLanguageLinks(entry.target.id);
       }
