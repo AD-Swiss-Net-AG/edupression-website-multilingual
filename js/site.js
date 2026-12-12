@@ -92,6 +92,7 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
       if(entry.isIntersecting){
+        document.body.dataset.activeSection = entry.target.id;
         buttons.forEach(b=>b.classList.toggle('active', b.dataset.target === entry.target.id));
         if(history.replaceState){
           const sectionUrl = new URL(window.location.href);
@@ -114,6 +115,7 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
     const sectionId = sectionIdsByLanguage[currentLanguage]?.[canonicalId] || canonicalId;
     const target = document.getElementById(sectionId);
     if(target){
+      document.body.dataset.activeSection = target.id;
       target.scrollIntoView({behavior:'auto', block:'start', inline:'start'});
     }
   }

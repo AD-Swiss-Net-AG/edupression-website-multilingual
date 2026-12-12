@@ -99,7 +99,6 @@
     position:absolute;top:max(24px, env(safe-area-inset-top));right:clamp(20px,6vw,96px);
     z-index:5;text-align:right;
   }
-  .mobile-brandmark{display:none;}
   .brandmark .logo{font-weight:700;font-size:1.5rem;color:var(--ink);letter-spacing:-.01em;}
   .brandmark .logo sup{font-size:.55em;}
   .brandmark .tag{font-size:1.2rem;color:var(--accent);font-weight:500;margin-top:2px;}
@@ -287,6 +286,14 @@
       border:0;background:transparent;box-shadow:none;backdrop-filter:none;
       -webkit-backdrop-filter:none;
     }
+    body:is(
+      [data-active-section="ausgangslage"], [data-active-section="situazione"], [data-active-section="situation"],
+      [data-active-section="vorteile"], [data-active-section="vantaggi"], [data-active-section="avantages"],
+      [data-active-section="verschreibung"], [data-active-section="prescrizione"], [data-active-section="prescription"]
+    ) .language-switcher{top:max(68px, calc(env(safe-area-inset-top) + 58px));}
+    :is(#ausgangslage, #situazione, #situation) .problem-head,
+    :is(#vorteile, #vantaggi, #avantages) .benefits-head,
+    :is(#verschreibung, #prescrizione, #prescription) .steps-head{padding-right:80px;}
     .language-toggle{
       display:flex;align-items:center;justify-content:center;gap:7px;
       min-width:68px;height:44px;padding:0 13px;border:1px solid var(--line);
@@ -389,17 +396,9 @@
     .footer-legal{position:static;margin-top:auto;padding-top:14px;padding-left:0;padding-right:0;}
     .footer-legal p{font-size:.54rem;}
     .cta-arrow{display:none;}
-    .brandmark{display:none;}
-    .mobile-brandmark{
-      display:block;position:fixed;top:max(14px, env(safe-area-inset-top));left:14px;
-      z-index:55;text-align:left;max-width:calc(100vw - 100px);
-    }
-    .mobile-brandmark .logo{font-weight:700;font-size:1.15rem;color:var(--ink);letter-spacing:-.01em;}
-    .mobile-brandmark .logo sup{font-size:.55em;}
-    .mobile-brandmark .tag{
-      font-size:clamp(.54rem,3.2vw,.95rem);color:var(--accent);font-weight:500;
-      margin-top:2px;white-space:nowrap;
-    }
+    .brandmark{top:max(14px, env(safe-area-inset-top));right:auto;left:14px;text-align:left;}
+    .brandmark .logo{font-size:1.15rem;}
+    .brandmark .tag{font-size:.95rem;}
   }
 
   button:focus-visible, a:focus-visible{outline:2px solid var(--mint);outline-offset:3px;}
