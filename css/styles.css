@@ -157,6 +157,20 @@
   .badge-inline{position:static !important;display:flex !important;margin-top:14px;
     width:min(190px,19vw) !important;transform:rotate(-9deg) !important;}
 
+  /* Keep the second-section badge inside compact desktop viewports. */
+  @media (min-width:761px) and (max-height:1000px){
+    #ausgangslage .inner{padding-top:2vh;}
+    #ausgangslage p{margin-top:.55rem;margin-bottom:.55rem;}
+    #ausgangslage .badge-inline{
+      margin-top:8px;width:min(165px,18vh) !important;
+      font-size:clamp(.58rem,1vw,.94rem);
+    }
+  }
+  @media (min-width:761px) and (max-height:820px){
+    #ausgangslage{overflow-y:auto;padding-top:18px;padding-bottom:24px;}
+    #ausgangslage .inner{padding-top:0;}
+  }
+
   /* ---------- Section: Benefits ---------- */
   #vorteile .inner{grid-template-columns:1fr;max-width:1040px;padding-top:4vh;}
   #vorteile{align-items:flex-start;}
