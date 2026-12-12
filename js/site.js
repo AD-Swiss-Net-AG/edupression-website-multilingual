@@ -23,10 +23,18 @@ function setVH(){ document.documentElement.style.setProperty('--vh', (window.inn
       ausgangslage: 'situazione',
       vorteile: 'vantaggi',
       verschreibung: 'prescrizione'
+    },
+    fr: {
+      start: 'debut',
+      ausgangslage: 'situation',
+      vorteile: 'avantages',
+      verschreibung: 'prescription'
     }
   };
   const canonicalSectionIds = Object.fromEntries(
-    Object.entries(sectionIdsByLanguage.it).map(([canonicalId, localizedId]) => [localizedId, canonicalId])
+    Object.values(sectionIdsByLanguage).flatMap(sectionIds =>
+      Object.entries(sectionIds).map(([canonicalId, localizedId]) => [localizedId, canonicalId])
+    )
   );
 
   function setActiveLanguage(){

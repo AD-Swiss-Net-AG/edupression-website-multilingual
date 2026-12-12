@@ -123,21 +123,21 @@
   .phone-img{position:relative;z-index:2;width:100%;}
 
   /* ---------- Section: Cover — split white/grey hero ---------- */
-  :is(#start, #inizio){padding:0;background:var(--paper);}
-  :is(#start, #inizio) .inner{max-width:none;width:100%;height:100%;margin:0;
+  :is(#start, #inizio, #debut){padding:0;background:var(--paper);}
+  :is(#start, #inizio, #debut) .inner{max-width:none;width:100%;height:100%;margin:0;
     display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;}
-  :is(#start, #inizio) .cover-textcol{
+  :is(#start, #inizio, #debut) .cover-textcol{
     display:flex;flex-direction:column;justify-content:center;
     padding:0 clamp(28px,5vw,64px) 0 clamp(24px,6vw,96px);
     background:var(--paper);
   }
-  :is(#start, #inizio) .cover-visualcol{
+  :is(#start, #inizio, #debut) .cover-visualcol{
     position:relative;height:100%;background:var(--grey-bg);overflow:hidden;
   }
-  :is(#start, #inizio) .keyvisual-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;}
-  :is(#start, #inizio) .phone-img{position:absolute;z-index:2;width:min(230px,29vw);left:9%;top:64%;transform:translateY(-46%);}
-  :is(#start, #inizio) .reimbursement-badge{position:absolute;z-index:3;width:min(190px,19vw);left:9%;top:4%;transform:rotate(-9deg);}
-  :is(#start, #inizio) h1{font-size:clamp(2.6rem,5vw,4.8rem);font-weight:700;line-height:1.03;}
+  :is(#start, #inizio, #debut) .keyvisual-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;}
+  :is(#start, #inizio, #debut) .phone-img{position:absolute;z-index:2;width:min(230px,29vw);left:9%;top:64%;transform:translateY(-46%);}
+  :is(#start, #inizio, #debut) .reimbursement-badge{position:absolute;z-index:3;width:min(190px,19vw);left:9%;top:4%;transform:rotate(-9deg);}
+  :is(#start, #inizio, #debut) h1{font-size:clamp(2.6rem,5vw,4.8rem);font-weight:700;line-height:1.03;}
   .cover-sub{font-size:1.2rem;max-width:38ch;opacity:.82;margin-top:.9rem;}
   .cta-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:12px;
@@ -161,38 +161,38 @@
   .indent-line{display:block;padding-left:.7em;}
 
   /* ---------- Section: Problem ---------- */
-  :is(#ausgangslage, #situazione) .inner{
+  :is(#ausgangslage, #situazione, #situation) .inner{
     display:grid;grid-template-columns:1.4fr 1fr;
     column-gap:clamp(24px,4vw,56px);row-gap:0;
     max-width:1040px;align-items:start;padding-top:4vh;
   }
-  :is(#ausgangslage, #situazione){align-items:flex-start;}
-  :is(#ausgangslage, #situazione) .problem-head{grid-column:1/-1;}
-  :is(#ausgangslage, #situazione) .inner > p{grid-column:1;}
-  :is(#ausgangslage, #situazione) .problem-bottom-text{grid-column:1;}
-  :is(#ausgangslage, #situazione) .visual-stack{grid-column:2;grid-row:2/5;align-self:start;max-width:320px;width:100%;}
-  :is(#ausgangslage, #situazione) .bg-shape{width:120%;aspect-ratio:490.62/158.26;left:-24%;top:18%;}
-  :is(#ausgangslage, #situazione) .reimbursement-badge{left:-10%;bottom:-8%;transform:rotate(-8deg);}
+  :is(#ausgangslage, #situazione, #situation){align-items:flex-start;}
+  :is(#ausgangslage, #situazione, #situation) .problem-head{grid-column:1/-1;}
+  :is(#ausgangslage, #situazione, #situation) .inner > p{grid-column:1;}
+  :is(#ausgangslage, #situazione, #situation) .problem-bottom-text{grid-column:1;}
+  :is(#ausgangslage, #situazione, #situation) .visual-stack{grid-column:2;grid-row:2/5;align-self:start;max-width:320px;width:100%;}
+  :is(#ausgangslage, #situazione, #situation) .bg-shape{width:120%;aspect-ratio:490.62/158.26;left:-24%;top:18%;}
+  :is(#ausgangslage, #situazione, #situation) .reimbursement-badge{left:-10%;bottom:-8%;transform:rotate(-8deg);}
   .badge-inline{position:static !important;display:flex !important;margin-top:14px;
     width:min(190px,19vw) !important;transform:rotate(-9deg) !important;}
 
   /* Keep the second-section badge inside compact desktop viewports. */
   @media (min-width:761px) and (max-height:1000px){
-    :is(#ausgangslage, #situazione) .inner{padding-top:2vh;}
-    :is(#ausgangslage, #situazione) p{margin-top:.55rem;margin-bottom:.55rem;}
-    :is(#ausgangslage, #situazione) .badge-inline{
+    :is(#ausgangslage, #situazione, #situation) .inner{padding-top:2vh;}
+    :is(#ausgangslage, #situazione, #situation) p{margin-top:.55rem;margin-bottom:.55rem;}
+    :is(#ausgangslage, #situazione, #situation) .badge-inline{
       margin-top:8px;width:min(165px,18vh) !important;
       font-size:clamp(.58rem,1vw,.94rem);
     }
   }
   @media (min-width:761px) and (max-height:820px){
-    :is(#ausgangslage, #situazione){overflow-y:auto;padding-top:18px;padding-bottom:24px;}
-    :is(#ausgangslage, #situazione) .inner{padding-top:0;}
+    :is(#ausgangslage, #situazione, #situation){overflow-y:auto;padding-top:18px;padding-bottom:24px;}
+    :is(#ausgangslage, #situazione, #situation) .inner{padding-top:0;}
   }
 
   /* ---------- Section: Benefits ---------- */
-  :is(#vorteile, #vantaggi) .inner{grid-template-columns:1fr;max-width:1040px;padding-top:3vh;gap:18px;}
-  :is(#vorteile, #vantaggi){flex-direction:column;align-items:stretch;justify-content:flex-start;}
+  :is(#vorteile, #vantaggi, #avantages) .inner{grid-template-columns:1fr;max-width:1040px;padding-top:3vh;gap:18px;}
+  :is(#vorteile, #vantaggi, #avantages){flex-direction:column;align-items:stretch;justify-content:flex-start;}
   .benefit-grid{column-count:2;column-gap:44px;}
   .benefit{display:flex;gap:14px;align-items:flex-start;break-inside:avoid;margin-bottom:16px;}
   .benefit > div{min-width:0;}
@@ -219,7 +219,7 @@
     margin-top:28px;padding:16px 26px;border:1.5px solid var(--line);
     border-radius:18px;background:#fff;
   }
-  :is(#vorteile, #vantaggi) .contact-card{margin-top:0;}
+  :is(#vorteile, #vantaggi, #avantages) .contact-card{margin-top:0;}
   .contact-card-left{display:flex;align-items:center;gap:18px;min-width:0;}
   .contact-card-left img{width:56px;height:56px;flex:none;}
   .contact-card-text .h{font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:2px;}
@@ -232,7 +232,7 @@
   .contact-link:hover{color:var(--accent);border-color:var(--accent);}
 
   /* ---------- Section: Steps ---------- */
-  :is(#verschreibung, #prescrizione) .inner{grid-template-columns:0.95fr 1.05fr;grid-template-rows:auto 1fr;align-items:stretch;padding-top:4vh;padding-bottom:20px;max-width:1040px;}
+  :is(#verschreibung, #prescrizione, #prescription) .inner{grid-template-columns:0.95fr 1.05fr;grid-template-rows:auto 1fr;align-items:stretch;padding-top:4vh;padding-bottom:20px;max-width:1040px;}
   .steps-head{grid-column:1/-1;min-width:0;}
   .step-imgs{min-width:0;}
   .pill-step{
@@ -260,7 +260,7 @@
   .steps-right .visual-stack{max-width:none;width:100%;height:100%;margin:0;min-width:0;}
   .steps-right .photo-img{width:100%;height:100%;object-fit:cover;border-radius:4px;min-width:0;}
   .footer-legal{position:static;margin-top:auto;padding:0 clamp(20px,6vw,96px) max(16px, env(safe-area-inset-bottom));}
-  :is(#verschreibung, #prescrizione){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;}
+  :is(#verschreibung, #prescrizione, #prescription){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;}
   .footer-legal-inner{max-width:1040px;margin:0 auto;}
   .footer-legal p{max-width:none;font-size:.58rem;opacity:.5;line-height:1.55;margin:0 0 4px 0;font-weight:400;}
   .footer-legal p:last-child{margin-bottom:0;}
@@ -303,42 +303,42 @@
     }
     .language-switcher.open .language-options{display:flex;}
     .language-switcher a{min-width:52px;height:44px;padding:0 8px;font-size:.78rem;}
-    :is(#start, #inizio){padding:0;}
+    :is(#start, #inizio, #debut){padding:0;}
     .inner, .steps-right{grid-template-columns:1fr !important;}
-    :is(#verschreibung, #prescrizione) .inner{padding-top:0;grid-template-rows:none;}
-    :is(#ausgangslage, #situazione) .inner{padding-top:0;}
-    :is(#vorteile, #vantaggi) .inner{padding-top:0;}
+    :is(#verschreibung, #prescrizione, #prescription) .inner{padding-top:0;grid-template-rows:none;}
+    :is(#ausgangslage, #situazione, #situation) .inner{padding-top:0;}
+    :is(#vorteile, #vantaggi, #avantages) .inner{padding-top:0;}
     h1{margin-bottom:.35rem;}
     h2{margin-bottom:.4rem;}
     p{margin-top:0;margin-bottom:.55rem;font-size:.85rem;line-height:1.48;}
     .eyebrow{display:none;}
 
     /* Cover: stacked white(top)/grey(bottom) split */
-    :is(#start, #inizio) .inner{grid-template-rows:auto 1fr;gap:0;}
-    :is(#start, #inizio) .cover-textcol{padding:max(64px, env(safe-area-inset-top) + 50px) clamp(20px,6vw,40px) 22px;justify-content:flex-start;}
-    :is(#start, #inizio) .cover-visualcol{min-height:38vh;}
-    :is(#start, #inizio) h1{font-size:clamp(1.9rem,8.5vw,2.5rem);line-height:1.08;}
-    :is(#start, #inizio) .cover-sub{font-size:.95rem;margin-top:.6rem;}
-    :is(#start, #inizio) .cta-btn{padding:.65rem 1.3rem;font-size:.82rem;min-width:0;width:100%;}
-    :is(#start, #inizio) .cta-group{margin-top:1rem;gap:8px;width:100%;}
+    :is(#start, #inizio, #debut) .inner{grid-template-rows:auto 1fr;gap:0;}
+    :is(#start, #inizio, #debut) .cover-textcol{padding:max(64px, env(safe-area-inset-top) + 50px) clamp(20px,6vw,40px) 22px;justify-content:flex-start;}
+    :is(#start, #inizio, #debut) .cover-visualcol{min-height:38vh;}
+    :is(#start, #inizio, #debut) h1{font-size:clamp(1.9rem,8.5vw,2.5rem);line-height:1.08;}
+    :is(#start, #inizio, #debut) .cover-sub{font-size:.95rem;margin-top:.6rem;}
+    :is(#start, #inizio, #debut) .cta-btn{padding:.65rem 1.3rem;font-size:.82rem;min-width:0;width:100%;}
+    :is(#start, #inizio, #debut) .cta-group{margin-top:1rem;gap:8px;width:100%;}
     .cta-btn .arrow .down{display:none;}
     .cta-btn .arrow .right{display:inline;}
-    :is(#start, #inizio) .phone-img{width:min(130px,34vw);left:6%;top:64%;}
-    :is(#start, #inizio) .reimbursement-badge{width:min(120px,30vw);left:6%;top:2%;}
+    :is(#start, #inizio, #debut) .phone-img{width:min(130px,34vw);left:6%;top:64%;}
+    :is(#start, #inizio, #debut) .reimbursement-badge{width:min(120px,30vw);left:6%;top:2%;}
 
     /* Problem: full-width intro, then last two paragraphs beside the image */
-    :is(#ausgangslage, #situazione) .inner{grid-template-columns:1.3fr 1fr !important;column-gap:10px;row-gap:0;}
-    :is(#ausgangslage, #situazione) .problem-head{grid-column:1/-1;}
-    :is(#ausgangslage, #situazione) .inner > p{grid-column:1/-1;}
-    :is(#ausgangslage, #situazione) h2{font-size:clamp(1.15rem,5.5vw,1.4rem);}
-    :is(#ausgangslage, #situazione) p{font-size:.78rem;line-height:1.4;}
-    :is(#ausgangslage, #situazione) .problem-bottom-text{grid-column:1;}
-    :is(#ausgangslage, #situazione) .visual-stack{grid-column:2;grid-row:auto;max-width:none;width:100%;margin:4px 0 0;}
+    :is(#ausgangslage, #situazione, #situation) .inner{grid-template-columns:1.3fr 1fr !important;column-gap:10px;row-gap:0;}
+    :is(#ausgangslage, #situazione, #situation) .problem-head{grid-column:1/-1;}
+    :is(#ausgangslage, #situazione, #situation) .inner > p{grid-column:1/-1;}
+    :is(#ausgangslage, #situazione, #situation) h2{font-size:clamp(1.15rem,5.5vw,1.4rem);}
+    :is(#ausgangslage, #situazione, #situation) p{font-size:.78rem;line-height:1.4;}
+    :is(#ausgangslage, #situazione, #situation) .problem-bottom-text{grid-column:1;}
+    :is(#ausgangslage, #situazione, #situation) .visual-stack{grid-column:2;grid-row:auto;max-width:none;width:100%;margin:4px 0 0;}
     .badge-inline{width:min(120px,30vw) !important;}
 
     /* Benefits: 2 columns instead of a long single stack */
-    :is(#vorteile, #vantaggi) .inner{gap:12px;flex:0 0 auto;}
-    :is(#vorteile, #vantaggi) h2{font-size:clamp(1.15rem,5.5vw,1.4rem);}
+    :is(#vorteile, #vantaggi, #avantages) .inner{gap:12px;flex:0 0 auto;}
+    :is(#vorteile, #vantaggi, #avantages) h2{font-size:clamp(1.15rem,5.5vw,1.4rem);}
     .benefit-grid{display:flex;flex-direction:column;row-gap:14px;}
     .benefit{width:100%;margin-bottom:0;min-width:0;}
     .benefit{gap:8px;}
@@ -353,17 +353,17 @@
     .qr-row img{width:40px;height:40px;}
     .qr-label{font-size:.7rem;}
     .contact-card{flex-wrap:wrap;gap:12px;margin-top:16px;padding:14px 16px;}
-    :is(#vorteile, #vantaggi) .contact-card{padding:14px 16px;}
-    :is(#vorteile, #vantaggi) .contact-card-left{gap:12px;}
-    :is(#vorteile, #vantaggi) .contact-card-left img{width:42px;height:42px;}
-    :is(#vorteile, #vantaggi) .contact-card-text .h{font-size:.82rem;}
-    :is(#vorteile, #vantaggi) .contact-card-text .d{font-size:.72rem;}
-    :is(#vorteile, #vantaggi) .contact-link{font-size:.78rem;margin-left:auto;}
+    :is(#vorteile, #vantaggi, #avantages) .contact-card{padding:14px 16px;}
+    :is(#vorteile, #vantaggi, #avantages) .contact-card-left{gap:12px;}
+    :is(#vorteile, #vantaggi, #avantages) .contact-card-left img{width:42px;height:42px;}
+    :is(#vorteile, #vantaggi, #avantages) .contact-card-text .h{font-size:.82rem;}
+    :is(#vorteile, #vantaggi, #avantages) .contact-card-text .d{font-size:.72rem;}
+    :is(#vorteile, #vantaggi, #avantages) .contact-link{font-size:.78rem;margin-left:auto;}
 
     /* Steps: the fullest screen — compact everything */
-    :is(#verschreibung, #prescrizione){flex-direction:column;align-items:stretch;justify-content:flex-start;}
-    :is(#verschreibung, #prescrizione) .inner{gap:10px;flex:none;}
-    :is(#verschreibung, #prescrizione) h2{font-size:clamp(1.15rem,5.5vw,1.4rem);}
+    :is(#verschreibung, #prescrizione, #prescription){flex-direction:column;align-items:stretch;justify-content:flex-start;}
+    :is(#verschreibung, #prescrizione, #prescription) .inner{gap:10px;flex:none;}
+    :is(#verschreibung, #prescrizione, #prescription) h2{font-size:clamp(1.15rem,5.5vw,1.4rem);}
     .step-imgs{max-width:320px;margin:0 auto;}
     .pill-step{padding:5px 14px 5px 5px;gap:10px;margin-bottom:12px;outline-offset:3px;}
     .pill-num{width:46px;height:46px;font-size:1.3rem;}
@@ -372,7 +372,7 @@
     .steps-row{flex:none;}
     .steps-right .visual-stack{height:auto;}
     .steps-right .photo-img{height:auto;object-fit:initial;}
-    :is(#verschreibung, #prescrizione) .steps-right h2{font-size:1rem;margin-bottom:.25rem;}
+    :is(#verschreibung, #prescrizione, #prescription) .steps-right h2{font-size:1rem;margin-bottom:.25rem;}
     .steps-row{grid-template-columns:1fr 1fr;gap:10px;margin-top:0;align-items:end;}
     .steps-row .txt-col{order:2;}
     .steps-row .visual-stack{order:1;justify-self:stretch;}
